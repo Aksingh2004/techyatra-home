@@ -85,6 +85,14 @@ details{border:1px solid var(--line);border-radius:12px;margin-bottom:8px;paddin
 #wa{display:flex;align-items:center;gap:9px;width:auto;height:52px;padding:0 20px 0 16px;border-radius:99px;border:0;font-size:.95rem;font-weight:700;letter-spacing:.01em;background:linear-gradient(135deg,#1faa53,#0f7a39);box-shadow:0 10px 24px #0f7a3966,0 2px 6px #0003}
 #wa::before{width:25px;height:25px}#wa::after{content:"Chat with us"}html[lang="hi"] #wa::after{content:"चैट करें"}
 #top{bottom:78px}
+
+body.adm header,body.adm footer,body.adm #wa,body.adm #top,body.adm main>section:not(#admin){display:none!important}
+.ahead a{display:block;color:#fff;font-weight:700;margin-top:6px;font-size:.85rem}
+#ov{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:12px}#ov div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px 2px;text-align:center}#ov b{display:block;font-size:1.4rem;color:var(--ac)}#ov span{font-size:.68rem;opacity:.7}
+body.adm .tabs{position:sticky;top:0;z-index:3;display:flex;overflow-x:auto;gap:6px;background:var(--soft);padding:8px 0}body.adm .tabs button{flex:none;padding:8px 14px;border-radius:99px;font-size:.85rem}body.adm .tabs button i{display:inline;font-size:1rem;margin-right:5px}
+.filters{display:flex;gap:8px;margin:8px 0}#inbox .btn,#inbox button{margin:4px 6px 0 0}#panel #inbox a.alt{color:var(--ink)}
+#toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:#12803c;color:#fff;padding:10px 18px;border-radius:99px;font-weight:700;z-index:9;opacity:0;pointer-events:none;width:max-content;max-width:90%}#toast.show,#toast.bad{opacity:1}#toast.bad{background:#b42318;border-radius:12px}
+@media(min-width:900px){body.adm #panel{display:grid;grid-template-columns:200px 1fr;gap:0 16px;align-items:start}body.adm #panel[hidden]{display:none}body.adm #ov{grid-column:1/-1}body.adm .tabs{grid-column:1;grid-row:2/span 8;flex-direction:column}body.adm #panel>.card,body.adm #out{grid-column:2}}
 </style><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap"></head><body>
 <header><b><i>TY</i><em style="font-style:normal">Tech<span>Yatra</span></em></b><button id="lang"></button><button id="theme" aria-label="Light or dark theme">◐</button><button id="mb" aria-label="Menu">☰</button>
 <nav id="nav"><a href="#home" data-h="होम">Home</a><a href="#services" data-h="सेवाएँ">Services</a><a href="#projects" data-h="हमारा काम">Our work</a><a href="#contact" data-h="ऑर्डर / पूछताछ">Order / Enquiry</a></nav></header>
@@ -102,8 +110,8 @@ details{border:1px solid var(--line);border-radius:12px;margin-bottom:8px;paddin
 <label><span data-h="नाम">Name</span><input id="nm" required></label>
 <label><span data-h="मोबाइल नंबर">Mobile number</span><input id="ph" type="tel" pattern="[0-9+ ]{10,15}" required></label>
 <label><span data-h="वेबसाइट किस काम के लिए">Website for</span><select id="wt"><option data-h="दुकान या व्यवसाय">Shop or business</option><option data-h="स्कूल या कोचिंग">School or coaching</option><option data-h="समिति या संस्था">Committee or organisation</option><option data-h="पोर्टफ़ोलियो">Portfolio</option><option data-h="अन्य">Other</option></select></label><label><span data-h="क्या-क्या चाहिए? (पेज, फोटो, फ़ॉर्म आदि)">What do you need? (pages, photos, forms etc.)</span><textarea id="msg" rows="4"></textarea></label><br><button data-h="भेजें">Send</button><p id="st" role="status"></p></form></section>
-<section id="admin" hidden><div class="ahead"><h2>Dashboard</h2><span>TechYatra Admin</span></div><div class="card" id="login"><p id="note"></p><input id="em" type="email" placeholder="Email"><input id="pw" type="password" placeholder="Password"><br><br><button id="in">Login</button></div>
-<div id="panel" hidden><div class="tabs"><button id="t1" class="on"><i>📥</i>Messages</button><button id="t2"><i>🗂️</i>Projects</button><button id="t3"><i>✏️</i>Website text</button><button id="t5"><i>⭐</i>Reviews</button><button id="t4"><i>⚙️</i>Settings</button></div><div class="card" id="c1"><h3>Orders, enquiries, suggestions</h3><div id="inbox"></div></div>
+<section id="admin" hidden><div class="ahead"><h2>Dashboard</h2><span>TechYatra Admin</span><a href="#home">View live site ↗</a></div><div class="card" id="login"><p id="note"></p><input id="em" type="email" placeholder="Email"><input id="pw" type="password" placeholder="Password"><br><br><button id="in">Login</button></div>
+<div id="panel" hidden><div id="ov"></div><div class="tabs"><button id="t1" class="on"><i>📥</i>Messages</button><button id="t2"><i>🗂️</i>Projects</button><button id="t3"><i>✏️</i>Website text</button><button id="t5"><i>⭐</i>Reviews</button><button id="t4"><i>⚙️</i>Settings</button></div><div class="card" id="c1"><h3>Orders, enquiries, suggestions</h3><div class="filters"><select id="fs" aria-label="Status"><option value="">All status</option><option value="New">New</option><option value="Contacted">Contacted</option><option value="Done">Completed</option></select><select id="ft" aria-label="Type"><option value="">All types</option><option value="order|ऑर्डर">Order</option><option value="enquiry|पूछताछ">Enquiry</option><option value="suggestion|सुझाव">Suggestion</option><option value="review|रिव्यू">Review</option></select></div><div id="inbox"></div></div>
 <div class="card" id="c2" hidden><h3>Projects</h3><select id="pick"></select><input id="pn" placeholder="Project name"><input id="pd" placeholder="Short description"><input id="pl" placeholder="Link (https://… or samiti/)"><input id="pic" placeholder="Preview icon, e.g. 🛠️"><br><br><button id="add">Save</button> <button class="alt" id="del">Delete</button></div><div class="card" id="c3" hidden><h3>Website text</h3><p class="hint">Open a section, edit any box, then save.</p><div id="ed"></div><button id="ts">Save all changes</button><p id="tm" role="status"></p></div><div class="card" id="c5" hidden><h3>Client reviews</h3><p class="hint">Add only real reviews, with the client’s permission.</p><input id="rn" placeholder="Client name"><textarea id="rt" rows="3" placeholder="Their words"></textarea><button id="ra">Add review</button><div id="rl"></div></div><div class="card" id="c4" hidden><h3>Settings</h3><label>Website name<input id="s_name"></label><label>WhatsApp number (with 91)<input id="s_wa" inputmode="numeric"></label><label>Enquiry email<input id="s_mail" type="email"></label><label>Main colour<input id="s_color" type="color"></label><label>Hide a section<select id="s_hide"><option value="">Show all</option><option value="services">Services</option><option value="quote">Quote</option><option value="projects">Our work</option><option value="about">About</option><option value="trust">How we work</option></select></label><br><button id="ss">Save settings</button><p id="sm" role="status"></p></div><button id="out">Logout</button></div></section>
 </main>
 <footer><h3>TechYatra</h3><p data-h="आपका विचार, अब ऑनलाइन।">Your idea, online.</p>
@@ -140,10 +148,25 @@ const head=(hi?["🆕 नया वेबसाइट ऑर्डर","❓ न�
 const end=(hi?["कृपया दाम, समय और अगला कदम बताएँ।","कृपया इस बारे में जानकारी दें।","मेरे सुझाव पर ध्यान दें।","आप इसे वेबसाइट पर दिखा सकते हैं।"]:["Please share the price, timeline and next steps.","Please share more information.","Please consider my suggestion.","You may show this on your website."])[t];
 const url=wa([hi?"नमस्ते *TechYatra* 🙏":"Hello *TechYatra* 👋","",`*${head}*`,line,`👤 *${hi?"नाम":"Name"}:* ${m.name}`,`📞 *${hi?"मोबाइल":"Mobile"}:* ${m.phone}`,t<2?`🏪 *${hi?"वेबसाइट किस लिए":"Website for"}:* ${$("wt").value}`:null,q?`📝 *${hi?"विवरण":"Details"}:* ${q}`:null,line,end,"",hi?"धन्यवाद!":"Thank you!"].filter(x=>x!==null).join("\n"));
 btn.disabled=false;$("f").reset();say("WhatsApp में Send दबाएँ।","Press Send in WhatsApp to finish.");location.href=url};
-async function inbox(){if(!db)return $("inbox").textContent="Database not connected.";const{data,error}=await db.from("messages").select("*").order("id",{ascending:false});
-if(error)return $("inbox").textContent=error.message;
-$("inbox").replaceChildren(...data.map(m=>{const c=el("div","","card"),a=el("a",m.phone),x=el("button","Delete","alt");a.href="tel:"+m.phone;x.onclick=async()=>{if(confirm("Delete?")){await db.from("messages").delete().eq("id",m.id);inbox()}};const w=el("a","Reply on WhatsApp","btn");w.target="_blank";w.href="https://wa.me/"+(m.phone.replace(/\D/g,"").length===10?"91":"")+m.phone.replace(/\D/g,"");const st=el("select");for(const v of ["New","Contacted","Done"])st.append(new Option(v,v));st.value=m.status||"New";st.onchange=async()=>{const{error:er}=await db.from("messages").update({status:st.value}).eq("id",m.id);if(er)alert("Could not save status")};c.append(st,el("h3",m.type+" · "+m.name),a,el("p",m.details),w,x);return c}))}
-async function save(){if(db){const{data,error}=await db.from("site").upsert({id:1,data:{projects:P,text:T,reviews:R}}).select();if(error||!data.length)alert("Could not save");draw();return !error&&!!data.length}draw();return false}
+let M=[];
+function toast(t,bad){let x=$("toast");if(!x){x=el("div");x.id="toast";x.setAttribute("role","status");document.body.append(x)}x.textContent=t;x.className=bad?"bad":"show";clearTimeout(x.h);x.h=setTimeout(()=>x.className="",3000)}
+function stats(){const n=M.filter(m=>(m.status||"New")==="New"&&/order|ऑर्डर/i.test(m.type)).length;
+$("ov").replaceChildren(...[["Messages",M.length],["New orders",n],["Projects",P.length],["Reviews",R.length]].map(([k,v])=>{const d=el("div");d.append(el("b",String(v)),el("span",k));return d}))}
+async function inbox(){if(!db){stats();return $("inbox").textContent="Database not connected."}const{data,error}=await db.from("messages").select("*").order("id",{ascending:false});
+if(error){stats();return $("inbox").textContent=error.message}M=data;list()}
+function list(){stats();const fs=$("fs").value,ft=$("ft").value;
+const rows=M.filter(m=>(!fs||(m.status||"New")===fs)&&(!ft||new RegExp(ft,"i").test(m.type)));
+if(!rows.length)return $("inbox").textContent="No messages.";
+$("inbox").replaceChildren(...rows.map(m=>{const c=el("div","","card"),num=m.phone.replace(/\D/g,""),st=el("select"),w=el("a","Reply on WhatsApp","btn"),call=el("a","Call","btn alt"),x=el("button","Delete","alt");
+for(const [v,t] of [["New","New"],["Contacted","Contacted"],["Done","Completed"]])st.append(new Option(t,v));st.value=m.status||"New";
+st.onchange=async()=>{const{error}=await db.from("messages").update({status:st.value}).eq("id",m.id);if(error)return toast("Could not save status",1);m.status=st.value;toast("Status saved");list()};
+w.target="_blank";w.href="https://wa.me/"+(num.length===10?"91":"")+num;call.href="tel:"+m.phone;
+x.onclick=async()=>{if(!confirm("Are you sure you want to delete this message?"))return;const{error}=await db.from("messages").delete().eq("id",m.id);if(error)return toast("Could not delete",1);toast("Deleted");inbox()};
+c.append(st,el("h3",m.type+" · "+m.name),el("p",m.phone),el("p",m.details),el("p",m.created_at?new Date(m.created_at).toLocaleString("en-IN"):"","hint"),w,call,x);return c}))}
+
+async function save(){if(!db){draw();return false}const bs=[...document.querySelectorAll("#panel button")];bs.forEach(x=>x.disabled=true);toast("Saving…");
+let ok=false;try{const{data,error}=await db.from("site").upsert({id:1,data:{projects:P,text:T,reviews:R}}).select();ok=!error&&!!data.length;toast(ok?"Saved":"Could not save: "+(error?.message||"no permission"),!ok)}catch(e){toast("Could not save: network error",1)}
+bs.forEach(x=>x.disabled=false);draw();stats();return ok}
 $("pick").onchange=e=>{const p=P[e.target.value]||{};$("pn").value=p.n||"";$("pd").value=p.d||"";$("pl").value=p.l||"";$("pic").value=p.i||""};
 $("add").onclick=()=>{const p={n:$("pn").value.trim(),d:$("pd").value.trim(),l:$("pl").value.trim()},i=+$("pick").value;if(!p.n)return;p.i=$("pic").value.trim();if(P[i]){p.soon=P[i].soon;if(p.d===P[i].d)p.dh=P[i].dh}i<0?P.push(p):P[i]=p;save()};
 $("del").onclick=()=>{const i=+$("pick").value;if(i>=0&&confirm("Delete?")){P.splice(i,1);save()}};
@@ -160,7 +183,7 @@ $("dw").href=$("wa").href=wa(hi?"नमस्ते *TechYatra* 🙏\n\nमै�
 $("lang").addEventListener("click",()=>setTimeout(links));setTimeout(links);
 let T={},R=[];
 function reviews(){$("reviews").hidden=!R.length;$("rv").replaceChildren(...R.map(x=>{const c=el("div","","card");c.append(el("p",x.t),el("h3","— "+x.n));return c}));
-$("rl").replaceChildren(...R.map((x,i)=>{const c=el("div","","card"),d=el("button","Delete","alt");d.onclick=async()=>{R.splice(i,1);reviews();await save()};c.append(el("p",x.n+": "+x.t),d);return c}))}
+$("rl").replaceChildren(...R.map((x,i)=>{const c=el("div","","card"),d=el("button","Delete","alt");d.onclick=async()=>{if(!confirm("Are you sure you want to delete this review?"))return;R.splice(i,1);reviews();await save()};c.append(el("p",x.n+": "+x.t),d);return c}))}
 const S={name:"TechYatra",wa:"919470648950",mail:"workwithakash0101@gmail.com",color:"#1447a6",hide:""};
 function branding(){Object.assign(S,T._s||{});if(T._s?.name&&S.name!=="TechYatra")document.querySelector("header b").textContent=S.name;document.querySelector("footer p:not([data-h])").textContent="© 2026 "+S.name;
 if(T._s?.color)document.documentElement.style.setProperty("--ac",S.color);
@@ -182,7 +205,8 @@ function contact(){$("k1").href="tel:+"+S.wa;$("k2").href=$("wa").href;$("k3").h
 $("types").replaceChildren(...[...$("type").options].map((o,i)=>{const b=el("button",o.textContent,$("type").selectedIndex===i?"on":"");b.type="button";b.onclick=()=>{$("type").selectedIndex=i;contact()};return b}))}
 $("lang").addEventListener("click",()=>setTimeout(contact));setTimeout(contact,50);$("f").addEventListener("reset",()=>setTimeout(()=>{contact()}));
 new IntersectionObserver(([e])=>{for(const i of ["wa","top"])$(i).style.visibility=e.isIntersecting?"hidden":""},{threshold:0,rootMargin:"-30% 0px -30% 0px"}).observe($("contact"));
-const route=()=>{const a=location.hash==="#admin";$("admin").hidden=!a;if(a)$("admin").scrollIntoView();$("nav").classList.remove("open")};addEventListener("hashchange",route);
+$("fs").onchange=$("ft").onchange=list;
+const route=()=>{const a=location.hash==="#admin";document.body.classList.toggle("adm",a);$("admin").hidden=!a;if(a)$("admin").scrollIntoView();$("nav").classList.remove("open")};addEventListener("hashchange",route);
 addEventListener("scroll",()=>$("top").hidden=scrollY<300);$("top").onclick=()=>scrollTo(0,0);
 lang("en");route();
 (async()=>{if(db){const{data}=await db.from("site").select("data").eq("id",1).maybeSingle();if(data){P=data.data.projects||P;T=data.data.text||{};R=data.data.reviews||[];reviews();apply();draw();fill()}if((await db.auth.getSession()).data.session)auth(true)}})();
