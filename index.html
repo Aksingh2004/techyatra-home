@@ -332,4 +332,14 @@ const q=document.createElement("div");q.className="qa";
 for(const[id,n]of[["t2","Add project"],["t3","Edit text"],["t5","Add review"],["t4","Settings"]]){const b=document.createElement("button");b.type="button";b.textContent=n;b.onclick=()=>{g(id).click();scrollTo(0,0)};q.append(b)}
 g("c1").prepend(q)}
 </script>
+<style>
+body.adm{overflow-x:hidden}
+html body.adm #admin{width:100%;max-width:1040px;margin:0 auto;box-sizing:border-box}
+#admin #panel,#admin #panel>*{min-width:0;max-width:100%;box-sizing:border-box}
+@media(min-width:900px){
+html body.adm #admin #panel:not([hidden]){display:block}
+html body.adm #admin #panel .tabs{position:sticky;top:0;bottom:auto;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));margin:0 0 14px;padding:8px;border:1px solid var(--line);border-radius:14px}
+html body.adm #admin #panel .tabs button{text-align:center}
+}
+</style>
 </body></html>
