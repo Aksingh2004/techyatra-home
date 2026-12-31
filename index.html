@@ -289,4 +289,47 @@ box.ontoggle=()=>{if(box.open)for(const[k,t]of areas)t.value=(T._x||{})[k]||k};
 btn.onclick=async()=>{const x={};for(const[k,t]of areas){const v=t.value.trim();if(v&&v!==k)x[k]=v}T._x=x;applyX();msg.textContent=await save()?"Saved.":"Not saved. Check your connection and permission."};
 }
 </script>
+<style>
+#admin .ahead{display:grid!important;grid-template-columns:1fr repeat(3,40px);column-gap:8px;align-items:center;padding:14px}
+#admin .ahead h2{grid-column:1;grid-row:1;margin:0;font-size:1.15rem;line-height:1.3}
+#admin .ahead>span{grid-column:1;grid-row:2;font-size:.75rem}
+#admin .ahead :is(a,button){grid-row:1/span 2;width:40px!important;height:40px!important;padding:0!important;margin:0!important;display:flex!important;align-items:center;justify-content:center;border-radius:10px}
+#admin .ahead :is(a,button)[hidden]{display:none!important}
+#admin .ahead .th{grid-column:2}#admin .ahead a{grid-column:3}#admin .ahead .lo{grid-column:4}
+#admin svg.ic{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+#admin .tabs button i{height:22px;line-height:0;text-align:center}
+html body.adm #panel .tabs button{font-weight:600;color:var(--ink);background:none}
+html body.adm #panel .tabs button.on{background:#1447a61f;color:#1447a6}
+html body.adm #panel #admin-x,#admin[data-at=dark] #ov b,#admin[data-at=dark] #ov strong{color:#8fa8ff}
+html body.adm #admin[data-at=dark] #panel .tabs button.on{background:#8fa8ff26;color:#a9bcff}
+#admin #panel>h2{margin:2px 0 10px}#admin #ov>*{padding:10px}
+</style>
+<script>
+{const svg=d=>'<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="'+d+'"/></svg>';
+const H=document.querySelector("#admin .ahead"),th=H.querySelector('button[title="Change theme"]'),a=H.querySelector("a"),o=document.getElementById("out");
+const set=(e,c,d,n)=>{if(!e)return;if(c)e.classList.add(c);e.innerHTML=svg(d);e.title=n;e.setAttribute("aria-label",n)};
+set(th,"th","M12 3a9 9 0 1 0 0 18a9 9 0 0 0 0-18M12 3v18M12 7h6M12 12h9M12 17h6","Change theme");
+set(a,"","M14 4h6v6M20 4l-9 9M18 14v6H4V6h6","View live site");
+set(o,"lo","M9 4H5v16h4M15 8l4 4l-4 4M19 12H9","Logout");
+const I={t1:"M4 5h16v14H4zM4 7l8 6l8-6",t2:"M3 6h6l2 2h10v11H3z",t3:"M4 20h4L19 9l-4-4L4 16zM13 7l4 4",t5:"M12 4l2.4 5 5.6.7-4 3.9 1 5.4-5-2.7-5 2.7 1-5.4-4-3.9 5.6-.7z",t4:"M4 7h9M17 7h3M15 5v4M4 17h3M11 17h9M9 15v4"};
+for(const[id,d]of Object.entries(I)){const b=document.getElementById(id),i=b&&b.querySelector("i");if(i)i.innerHTML=svg(d);if(id==="t3"&&b)b.lastChild.textContent="Content"}}
+</script>
+<style>
+#lov{position:fixed;inset:0;z-index:99;background:#0f1f45f2;color:#fff;display:grid;place-content:center;justify-items:center;gap:16px;font-weight:700}
+#lov .ring{width:72px;height:72px;box-sizing:border-box;border-radius:50%;border:5px solid #ffffff2e;border-top-color:#ff7a1a;animation:lr .8s linear infinite;display:grid;place-items:center;font-size:2rem}
+#lov.ok .ring{animation:lp .4s;border-color:#2bc48a}#lov.ok .ring::after{content:"✓"}
+@keyframes lr{to{transform:rotate(360deg)}}@keyframes lp{from{transform:scale(.5)}}
+#admin #panel>h2{color:#fff;padding:18px;border-radius:16px;background:linear-gradient(120deg,#1447a6,#3b76e0)}
+#admin #ov>*{border-top-width:1px;border-left:5px solid #3b76e0}
+#admin #ov>:nth-child(2){border-left-color:#ff7a1a}#admin #ov>:nth-child(3){border-left-color:#2ba77a}#admin #ov>:nth-child(4){border-left-color:#9466e8}
+#admin .qa{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:16px}
+</style>
+<script>
+{const g=i=>document.getElementById(i),B=g("in"),P=g("panel");
+let o,t0;new MutationObserver(()=>{if(B.disabled&&!o){t0=Date.now();o=document.createElement("div");o.id="lov";o.setAttribute("role","status");o.innerHTML='<div class="ring"></div><div>Signing in…</div>';document.body.append(o)}
+else if(!B.disabled&&o){const x=o;o=null;setTimeout(()=>{if(P.hidden)return x.remove();x.className="ok";x.lastChild.textContent="Welcome back";setTimeout(()=>x.remove(),800)},Math.max(0,1200-(Date.now()-t0)))}}).observe(B,{attributes:true,attributeFilter:["disabled"]});
+const q=document.createElement("div");q.className="qa";
+for(const[id,n]of[["t2","Add project"],["t3","Edit text"],["t5","Add review"],["t4","Settings"]]){const b=document.createElement("button");b.type="button";b.textContent=n;b.onclick=()=>{g(id).click();scrollTo(0,0)};q.append(b)}
+g("c1").prepend(q)}
+</script>
 </body></html>
