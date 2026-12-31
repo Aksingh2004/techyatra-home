@@ -244,4 +244,49 @@ C.append(mk("h3",{textContent:"Login ID and password"}),ne,p1,u,um);
 u.onclick=async()=>{const d={};if(ne.value.trim())d.email=ne.value.trim();if(p1.value){if(p1.value.length<10){um.textContent="Password needs 10+ characters.";return}d.password=p1.value}if(!d.email&&!d.password){um.textContent="Enter a new email or password.";return}u.disabled=true;const{error}=await db.auth.updateUser(d);u.disabled=false;um.textContent=error?error.message:d.email?"Saved. Check your email to confirm the new ID.":"Password updated.";if(!error)p1.value=""};
 }}}
 </script>
+<style>
+body.adm #admin{min-height:100vh;box-sizing:border-box;padding:16px 14px 96px;background:var(--soft)}
+#admin .ahead{display:flex;flex-wrap:wrap;gap:8px;align-items:center;background:#0f1f45;border-radius:14px;padding:16px}
+#admin .ahead h2{flex:1 0 100%;font-size:1.3rem}#admin .ahead>span{flex:1}
+#admin .ahead a,#admin .ahead button{float:none!important;margin:0;padding:6px 12px;width:auto;height:38px;border:1px solid #ffffff55;border-radius:9px;background:#ffffff18;color:#fff!important;font-size:.85rem;display:inline-flex;align-items:center}
+#admin:has(#login:not([hidden])){display:flex;flex-direction:column;justify-content:center;background:linear-gradient(160deg,#0f1f45,#1447a6)}
+#admin:has(#login:not([hidden])) .ahead{width:100%;max-width:420px;box-sizing:border-box;margin:0 auto 12px;background:none}
+#admin #login{width:100%;box-sizing:border-box;padding:24px;border-radius:18px;box-shadow:0 20px 50px #0006}
+#admin #login::before{content:"Admin sign in";display:block;font-size:1.4rem;font-weight:800;text-align:center;margin-bottom:14px}
+#admin #login br{display:none}#admin #login>button{width:100%;margin-top:10px}#admin #login canvas+button{width:auto}
+#admin :is(input,select,textarea){width:100%;box-sizing:border-box;min-height:46px;margin:6px 0 12px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;font:inherit;font-weight:500}
+#admin input[type=color]{padding:4px}
+#admin :is(input,select,textarea):focus{outline:3px solid #1447a655;border-color:#1447a6}
+#admin #panel>h2{font-size:1.15rem;margin:4px 0 12px}
+#admin #ov{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px;background:none;padding:0}
+#admin #ov>*{margin:0;background:var(--card);border:1px solid var(--line);border-top:4px solid #1447a6;border-radius:12px;padding:12px}
+#admin #panel>.card{padding:18px;border-radius:14px;border:1px solid var(--line);margin-bottom:14px}
+#admin #panel h3{margin:6px 0 12px;padding-left:10px;border-left:4px solid #1447a6}
+#admin details{background:var(--soft)}#admin #rl .card,#admin #inbox .card{border:1px solid var(--line);border-left:4px solid #1447a6;margin-bottom:10px}
+#admin #c3 button,#admin #c4 button{width:100%;margin:6px 0 10px}
+html body.adm #panel .tabs{position:fixed;left:0;right:0;top:auto;bottom:0;z-index:20;display:grid;grid-template-columns:repeat(5,1fr);gap:4px;margin:0;padding:6px 6px calc(6px + env(safe-area-inset-bottom,0px));background:var(--card);border-top:1px solid var(--line)}
+html body.adm #panel .tabs button{padding:6px 2px;border:0;border-radius:10px;font-size:.66rem;text-align:center;line-height:1.3}
+html body.adm #panel .tabs button i{display:block;font-size:1.2rem;margin:0}
+html body.adm #panel .tabs button.on{background:#1447a6;color:#fff}
+@media(min-width:900px){html body.adm #panel:not([hidden]){display:grid;grid-template-columns:220px 1fr;gap:0 18px}
+#admin #panel>*{grid-column:2}#admin #panel>h2,#admin #ov{grid-column:1/-1}
+html body.adm #panel .tabs{position:sticky;top:12px;grid-column:1;grid-row:3/span 8;grid-template-columns:1fr;align-self:start;border:1px solid var(--line);border-radius:14px;padding:10px}
+html body.adm #panel .tabs button{font-size:.9rem;text-align:left;padding:11px}html body.adm #panel .tabs button i{display:inline;margin-right:8px}
+#admin #ov{grid-template-columns:repeat(4,1fr)}}
+</style>
+<script>
+{const g=i=>document.getElementById(i),H=document.querySelector("#admin .ahead"),O=g("out");
+if(O){H.append(O);const sync=()=>O.hidden=g("panel").hidden;new MutationObserver(sync).observe(g("panel"),{attributes:true,attributeFilter:["hidden"]});sync()}
+const skip="#admin,[data-h],script,style,select,textarea,#rv,#types,#projects .card,#lang,#top,#mb,.price";
+const nodes=[];for(const root of document.querySelectorAll("header,main,footer")){const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);let n;while(n=w.nextNode()){const t=n.data.trim();if(/[\p{L}\p{N}]/u.test(t)&&!n.parentElement.closest(skip))nodes.push([n,t,n.data])}}
+const applyX=()=>{const x=T._x||{};for(const[n,k,raw]of nodes)n.data=x[k]?raw.replace(k,()=>x[k]):raw};
+const a0=apply;apply=function(){a0();applyX()};
+const box=document.createElement("details"),sum=document.createElement("summary"),btn=document.createElement("button"),msg=document.createElement("p");
+const keys=[...new Set(nodes.map(n=>n[1]))];sum.textContent="Other text ("+keys.length+")";box.append(sum);
+const areas=keys.map(k=>{const l=document.createElement("label"),t=document.createElement("textarea");l.textContent=k.slice(0,40);t.rows=2;l.append(t);box.append(l);return[k,t]});
+btn.type="button";btn.textContent="Save other text";box.append(btn,msg);g("c3").append(box);
+box.ontoggle=()=>{if(box.open)for(const[k,t]of areas)t.value=(T._x||{})[k]||k};
+btn.onclick=async()=>{const x={};for(const[k,t]of areas){const v=t.value.trim();if(v&&v!==k)x[k]=v}T._x=x;applyX();msg.textContent=await save()?"Saved.":"Not saved. Check your connection and permission."};
+}
+</script>
 </body></html>
